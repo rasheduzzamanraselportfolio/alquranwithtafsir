@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Al-Quran Platform · Mishary Alafasy</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
+<link href="style.css" rel="stylesheet"></head><body>
+<svg width="0" height="0" aria-hidden="true"><symbol id="star" viewBox="0 0 100 100"><g fill="none" stroke="#e8c268" stroke-width="2.5"><rect x="19" y="19" width="62" height="62"/><rect x="19" y="19" width="62" height="62" transform="rotate(45 50 50)"/><circle cx="50" cy="50" r="25"/><rect x="34" y="34" width="32" height="32" transform="rotate(22.5 50 50)"/><rect x="34" y="34" width="32" height="32" transform="rotate(67.5 50 50)"/></g></symbol></svg>
+
+<aside>
+ <div class="brand"><svg viewBox="0 0 100 100"><use href="#star"/></svg><div class="ar">القرآن الكريم</div><small>AL-QURAN PLATFORM · v3.0</small></div>
+ <nav>
+  <button class="on" data-go="top"><span>▦</span>Dashboard</button>
+  <button data-go="index"><span>▤</span>Surah Index (114)</button>
+  <button data-go="mushaf"><span>◫</span>Interactive Mushaf</button>
+  <button data-go="player"><span>♫</span>Audio &amp; Recitation</button>
+  <button data-go="tafsirCard"><span>✧</span>Tafsir &amp; Insights</button>
+  <button data-go="prayer"><span>◔</span>Qibla &amp; Prayer Times</button>
+  <button data-go="hifzCard"><span>♡</span>Memorization (Hifz)</button>
+  <button data-go="notes"><span>✎</span>Study Notes</button>
+ </nav>
+ <div class="reciter">Sheikh Mishary Rashid Alafasy<small>Murattal recitation</small></div>
+</aside>
+
+<div class="page">
+ <form class="search" id="searchForm"><input id="search" type="search" aria-label="Search" placeholder="Surah name, reference (55:1), or a word in this surah's translation (e.g. mercy)…"></form>
+ <div class="chips">
+  <div class="chip">🔥 Listening streak: <b id="streak">0 days</b></div>
+  <button class="chip" id="prayerChip">☾ Next prayer: <b id="nextPrayer">set city</b></button>
+  <div class="chip">◉ Recitation: <b class="live" id="state">Loading</b></div>
+  <span class="spacer"></span>
+  <div class="chip wave" id="miniWave" aria-hidden="true"></div>
+  <div class="chip">Sheikh Mishary Rashid Alafasy</div>
+  <button class="chip" id="customize">⚙ Customize layout</button>
+ </div>
+
+ <div class="grid">
+  <main class="panel center">
+   <h2>SURAH &amp; VERSES</h2>
+   <div class="banner"><svg viewBox="0 0 100 100"><use href="#star"/></svg><h1 id="title">Loading…</h1><div id="info"></div><svg viewBox="0 0 100 100"><use href="#star"/></svg></div>
+   <div class="zone" id="centerZone">
+   <div class="stage box wide" data-box="stage" data-name="Large ayah and translation">
+    <div id="bismillah" class="ar" lang="ar" hidden>بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div>
+    <div id="stageAr" class="ar" lang="ar"></div>
+    <div class="sentence" aria-live="off"><p class="en" id="stageEn" lang="en"></p><p class="bn t" id="stageBn" lang="bn"></p></div>
+   </div>
+    <section class="card box" data-box="word" data-name="Current word">
+     <h3>Current word <label class="switch"><input type="checkbox" id="wbw" checked> Word-by-word</label></h3>
+     <div id="miniWord" class="ar" lang="ar"></div><div id="miniTranslit" class="muted"></div><div id="miniMeaning"></div>
+     <div class="wave" id="cardWave" aria-hidden="true"></div>
+    </section>
+    <section class="card box" data-box="notes" data-name="Study notes">
+     <h3>Personal study notes <small>this surah</small></h3>
+     <div class="tags"><button>#Gratitude</button><button>#Reflections</button><button>#Tadabbur</button></div>
+     <textarea id="notes" placeholder="Write your reflection…"></textarea>
+    </section>
+   <div class="box wide" id="versesBox" data-box="verses" data-name="Ayah list">
+    <h2 id="mushaf">SENTENCE-BY-SENTENCE TRANSLATION</h2>
+    <div class="verses" id="verses"></div>
+   </div>
+   </div>
+   <div class="player" id="player">
+    <div class="row">
+     <button id="prevSurah" title="Previous surah" aria-label="Previous surah">⏮</button>
+     <button id="play" class="playbtn" aria-label="Play">▶</button>
+     <button id="nextSurah" title="Next surah" aria-label="Next surah">⏭</button>
+     <div class="track"><div class="wave" id="trackWave" aria-hidden="true"></div><div id="progress"></div><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Audio position"></div>
+     <span id="clock" class="muted">0:00 / 0:00</span>
+     <button id="repeat" aria-pressed="false">⟲ Repeat ayah</button>
+     <button id="bookmark">🔖 Bookmark</button>
+    </div>
+    <div class="row readbar" role="group" aria-label="Read aloud after each ayah">
+     <b>🔊 Read after each ayah:</b>
+     <label class="switch"><input type="checkbox" id="readEn"> English translation</label>
+     <label class="switch"><input type="checkbox" id="readBn"> বাংলা অনুবাদ</label>
+     <label class="switch"><input type="checkbox" id="readTafsirEn"> English tafsir</label>
+     <label class="switch"><input type="checkbox" id="readTafsirBn"> বাংলা তাফসীর</label>
+     <label>Translation speed <select id="voiceSpeed"><option value="0.75">0.75</option><option value="1" selected>1</option><option value="1.25">1.25</option><option value="1.5">1.5</option></select></label>
+     <label>Bangla voice <select id="bnVoice"><option value="female">Female</option><option value="male">Male</option></select></label>
+     <button id="skipRead" hidden>⏭ Skip reading</button>
+    </div>
+    <details><summary>Playback &amp; translation settings</summary><div class="row options">
+     <label>Mode <select id="mode"><option value="word">Word by word</option><option value="ayah">Ayah by ayah</option><option value="flow">Continuous</option></select></label>
+     <label>Pause <select id="gap"><option value="300">0.3 s</option><option value="800" selected>0.8 s</option><option value="1500">1.5 s</option><option value="3000">3 s</option></select></label>
+     <label>Each <select id="times"><option value="1">1×</option><option value="2">2×</option><option value="3">3×</option></select></label>
+     <label>Speed <select id="speed"><option>0.75</option><option selected>1</option><option>1.25</option></select></label>
+     <label>Volume <select id="volume"><option value="0.4">40%</option><option value="0.7">70%</option><option value="1" selected>100%</option></select></label>
+     <label class="switch"><input type="checkbox" id="enToggle" checked> English</label>
+     <label class="switch"><input type="checkbox" id="bnToggle" checked> বাংলা</label>
+     <label class="switch"><input type="checkbox" id="autoNext" checked> Auto next surah</label>
+     <label>Azure region <input id="azureRegion" placeholder="southeastasia" autocomplete="off"></label>
+     <label>Azure key <input id="azureKey" type="password" placeholder="optional, for Bangla voice" autocomplete="off"></label>
+    </div></details>
+   </div>
+  </main>
+
+  <section class="panel" id="studio">
+   <h2>TAFSIR &amp; STUDY STUDIO</h2>
+   <div class="side zone" id="sideZone">
+    <section class="card wide box" id="tafsirCard" data-box="tafsir" data-name="Tafsir">
+     <h3>Tafsir Ibn Kathir <span id="tafsirRef" class="muted"></span></h3>
+     <div class="tabs"><button data-lang="en" class="on">English</button> <button data-lang="bn">বাংলা</button> <button id="readTafsirNow">🔊 Read aloud</button> <label class="switch"><input type="checkbox" id="tafsirScroll" checked> Auto-scroll</label></div>
+     <div class="tabs sentences" role="group" aria-label="Tafsir reading controls">
+      <button id="prevSentence" disabled>⏮ Sentence</button>
+      <button id="pauseTafsir" disabled>⏸ Pause</button>
+      <button id="nextSentence" disabled>Sentence ⏭</button>
+      <label class="switch">Tafsir speed <select id="tafsirSpeed"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="1.75">1.75×</option><option value="2">2×</option></select></label>
+     </div>
+     <small>Tap or click any sentence to read from there. For an Arabic ayah, its translation below is read.</small>
+     <p id="tafsirText" class="muted">The commentary follows the current ayah.</p>
+    </section>
+    <section class="card wide box" data-box="cloud" data-name="Frequent words">
+     <h3>Frequent words in this surah <small>tap to hear</small></h3>
+     <div class="cloud" id="cloud"></div>
+    </section>
+    <section class="card box" id="hifzCard" data-box="hifz" data-name="Memorization">
+     <h3>Memorization (Hifz)</h3>
+     <div class="hifz"><div class="ring" id="ring"><b id="percent">0%</b></div><div id="hifzText" class="muted"></div></div>
+     <p><button id="memorize">✓ Mark current ayah</button></p>
+    </section>
+    <section class="card box" data-box="marks" data-name="Bookmarks">
+     <h3>Bookmarks</h3>
+     <div class="list" id="bookmarks"></div>
+    </section>
+   </div>
+  </section>
+ </div>
+</div>
+
+<dialog id="indexDialog"><h3>Surah Index</h3><input id="filter" type="search" placeholder="Search by name or number" aria-label="Filter surahs"><div id="surahList"></div><p><button data-close>Close</button></p></dialog>
+<dialog id="prayerDialog">
+ <h3>Prayer times &amp; Qibla</h3>
+ <form id="cityForm"><p><input id="city" placeholder="City" required aria-label="City"></p><p><input id="country" placeholder="Country" required aria-label="Country"></p><button>Show prayer times</button></form>
+ <div id="prayerTimes"></div>
+ <p><button id="qibla">Find Qibla direction</button> <b id="qiblaText"></b></p>
+ <p class="muted">Times come from aladhan.com and are compared with this computer's clock. Confirm with your local mosque.</p>
+ <button data-close>Close</button>
+</dialog>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<div id="layout" role="dialog" aria-label="Customize layout" hidden>
+ <h3>Customize layout</h3>
+ <p class="muted">Drag <b>⠿ Move</b> on a box to move it, also between columns. Drag <b>◢</b> in its corner to resize it.</p>
+ <label>Sidebar width <input type="range" data-var="--nav" min="170" max="340" value="230" data-unit="px"></label>
+ <label>Right column width <input type="range" data-var="--studio" min="280" max="760" value="460" data-unit="px"></label>
+ <label>Arabic text size <input type="range" data-var="--ar" min="0.7" max="2" step="0.05" value="1" data-unit=""></label>
+ <label>Translation text size <input type="range" data-var="--tr" min="0.8" max="1.8" step="0.05" value="1" data-unit=""></label>
+ <b>Show boxes</b>
+ <div id="shown"></div>
+ <p><button id="layoutReset">Reset to default</button> <button id="layoutDone">Done</button></p>
+</div>
+<div id="start" hidden><button id="startButton">▶ Start recitation</button></div>
+<audio id="audio" preload="auto"></audio>
+<audio id="voiceAudio"></audio>
+<script src="api.js"></script>
+<script src="app.js"></script></body></html>

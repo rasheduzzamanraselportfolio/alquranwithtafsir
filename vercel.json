@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    { "source": "/proxy/qdc/:path*", "destination": "https://api.qurancdn.com/api/qdc/:path*" },
+    { "source": "/proxy/text/:path*", "destination": "https://api.alquran.cloud/v1/:path*" },
+    { "source": "/proxy/prayer/:path*", "destination": "https://api.aladhan.com/v1/:path*" },
+    { "source": "/proxy/tts", "destination": "https://translate.google.com/translate_tts" }
+  ]
+}
